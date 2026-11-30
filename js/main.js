@@ -534,7 +534,7 @@ function answer(ok, btn, typed, tapped) {
   if (btn && !ok) btn.classList.add('bad');
   const inp = $('#typedIn'); if (inp) inp.disabled = true;
   let msg;
-  if (ok) msg = `<div class="fb ok">${['Correct!', 'Well sailed!', 'Aye, that\'s right!', 'Spot on!', 'Bravo!'][Math.random() * 5 | 0]}${q.type === 'typeCap' && norm(typed) !== norm(it.capital) ? ` (It's spelled ${esc(it.capital)}.)` : ''}</div>`;
+  if (ok) msg = `<div class="fb ok">${['Correct!', 'Well sailed!', 'Aye, that\'s right!', 'Spot on!', 'Bravo!'][Math.random() * 5 | 0]}${q.type === 'typeCap' && norm(typed) !== norm(it.capital) ? ((it.alt || []).map(norm).includes(norm(typed)) ? ` (The official capital is ${esc(it.capital)}.)` : ` (It's spelled ${esc(it.capital)}.)`) : ''}</div>`;
   else {
     const tn = tapped ? `That's ${esc(nameOf(tapped))}. ` : '';
     const right = q.type === 'capOf' || q.type === 'typeCap' ? `The capital of ${esc(it.name)} is <b>${esc(it.capital)}</b>.` : q.type === 'tapCap' || q.type === 'whoseCap' ? `${esc(it.capital)} is the capital of <b>${esc(it.name)}</b>.` : `This is <b>${esc(it.name)}</b>.`;
